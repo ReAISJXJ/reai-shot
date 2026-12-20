@@ -1,12 +1,9 @@
-<h1 align="center">
-  <img src="docs/assets/reai-shot.svg" width="68" height="68" alt=""><br>
-  ReAI Shot
-</h1>
+<h1 align="center"><img src="docs/assets/reai-shot.svg" width="68" height="68" alt=""><br>ReAI Shot</h1>
 
 <p align="center">
   <strong>Write and review video generation prompts</strong><br>
   By <strong><a href="https://github.com/ReAISJXJ">Reai_qj</a></strong> ·
-  <a href="https://github.com/ReAISJXJ/reai-shot/releases/latest">v1.0.0</a> ·
+  <a href="https://github.com/ReAISJXJ/reai-shot/releases/tag/v1.0.0">v1.0.0</a> ·
   <a href="LICENSE">MIT</a> ·
   <a href="README.md">简体中文</a>
 </p>
@@ -24,12 +21,13 @@ Choose one installation method. Writing prompts requires no video platform API k
 Send the following to an agent that supports Agent Skills and has access to GitHub and your local files.
 
 ```text
-Install ReAI Shot for my user account.
-https://github.com/ReAISJXJ/reai-shot
-Use the skills/reai-shot directory.
-Keep any existing install and edits.
-Read SKILL.md and report the version
-and installation path.
+Install ReAI Shot for me from
+github.com/ReAISJXJ/reai-shot
+Use the skills/reai-shot folder
+and my user skills directory.
+Preserve any local edits.
+Check SKILL.md and report the
+version and install path.
 ```
 
 In Codex, you can also give `$skill-installer` the [skill directory URL](https://github.com/ReAISJXJ/reai-shot/tree/main/skills/reai-shot).
@@ -59,24 +57,26 @@ Open a new Codex session in the project and invoke `$reai-shot`. The skill defau
 
 ```text
 $reai-shot Write in English for
-Kling 4.5, six seconds, one take.
-At a small theater, tilt up from a
-ticket stub to the usher's face.
-Her only line is “Come in.”
-No music or captions. Prompt only.
+Kling 4.5, six seconds, one
+take. At a small theater, tilt
+up from a ticket stub to the
+usher's face. Her only line is
+“Come in.” No music or captions.
+Prompt only.
 ```
 
 **Example output**
 
 ```text
-One continuous shot in a theater.
-0–2.6s | Tilt up from a ticket stub
-held between two hands.
-2.6–6s | The usher looks up and
-softly says “Come in.” Follow her
-gaze as the door curtain lifts.
-Only her voice and the rustle of
-fabric. No score or captions.
+One take inside a theater.
+0–2.6s | Tilt up from a ticket
+stub held between two hands.
+2.6–6s | The usher looks up
+and softly says “Come in.”
+Follow her gaze as the door
+curtain lifts. Only her voice
+and the rustle of fabric.
+No score or captions.
 ```
 
 Paste the resulting prompt into the target video platform. ReAI Shot produces text. It does not upload assets or submit generation jobs.
@@ -88,36 +88,38 @@ Send any of these requests to your agent. Each title links to the full Chinese p
 **Multimodal references** · Seedance 2.6 · [The Night Watchman’s Lamp](examples/lamp-seedance-26.txt)
 
 ```text
-$reai-shot Seedance 2.6, 12 seconds.
+$reai-shot Seedance 2.6, 12s.
 Write a new shot in English.
-Use the image for the lamp design,
-the video for the wrist motion and
-the audio for the watchman's voice.
-Only once the lamp lights up does
-he whisper “It's on.”
+Use the image for the lamp,
+the video for wrist motion and
+the audio for the guard's voice.
+He whispers “It's on” only
+after the lamp lights up.
 ```
 
 **First and last frames** · Kling 4.5 Preview · [The Brass Bell](examples/bell-kling-45.txt)
 
 ```text
-$reai-shot Kling 4.5, 36 seconds.
-Write one continuous take in English.
-Start on a shoemaker unlacing a boot.
-At 17s a bell rolls out and rings
-once. Only after it stops does she
-say “There you are.” End on the bell
-near the corner of the workbench.
+$reai-shot Kling 4.5, 36s.
+Write one take in English.
+A shoemaker unlaces a boot.
+At 17s a bell rolls out and
+rings once. Only after it stops
+does she say “There you are.”
+End on the bell at the corner
+of the workbench.
 ```
 
 **Action timing** · PixVerse V7 · [The Uphill Relay](examples/relay-pixverse-v7.txt)
 
 ```text
 $reai-shot Write in English for
-PixVerse V7. A 60s hand-drawn relay.
-Green grips the baton at 19.2s.
-Yellow lets go at 19.6s. Keep a
-single baton throughout the scene.
-Green crosses at 45.3s and slows.
+PixVerse V7. A 60s hand-drawn
+relay. Green grips the baton at
+19.2s. Yellow lets go at 19.6s.
+Keep a single baton throughout
+the scene. Green crosses at
+45.3s and slows.
 ```
 
 [All eight prompts](examples/README.md) · [Camera and sound](skills/reai-shot/references/direction.md) · [Continuity and revisions](skills/reai-shot/references/continuity.md)
@@ -144,23 +146,26 @@ Each number is a duration in seconds. The orange line marks the end of the hando
 <summary><strong>Try the shared brief</strong></summary>
 
 ```text
-$reai-shot Write English prompts for
-Seedance 2.6, Kling 4.5 Preview and
-PixVerse V7. Text only, 45s, 16:9.
-A potter in white stands by a kiln,
-holding one shard in his right hand.
+$reai-shot Write English prompts
+for Seedance 2.6, Kling 4.5
+Preview and PixVerse V7. Text
+only, 45s, 16:9. A potter in
+white stands by a kiln, holding
+one shard in his right hand.
 From the table, a potter in blue
-asks “Throw it out?” and walks over.
-He lets go only when her left hand
-holds it securely. At 24s she has
-the shard at her chest. She raises
-it to a window and turns her wrist.
-Only once light shines through the
-crack does she say “Keep it. Mend
-it for me.” End on that thin line
+asks “Throw it out?” and walks
+over. He lets go only when her
+left hand holds it securely. At
+24s she has the shard at her
+chest. She raises it to a window
+and turns her wrist. Only once
+light shines through the crack
+does she say “Keep it. Mend it
+for me.” End on that thin line
 of light. No music or captions.
-Use the fewest generations possible.
-Give one prompt per generation.
+Use the fewest generations
+possible. Give one prompt per
+generation.
 ```
 
 </details>

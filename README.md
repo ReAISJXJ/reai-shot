@@ -1,12 +1,9 @@
-<h1 align="center">
-  <img src="docs/assets/reai-shot.svg" width="68" height="68" alt=""><br>
-  ReAI Shot
-</h1>
+<h1 align="center"><img src="docs/assets/reai-shot.svg" width="68" height="68" alt=""><br>ReAI Shot</h1>
 
 <p align="center">
   <strong>视频生成提示词编写与校对工具</strong><br>
   作者 <strong><a href="https://github.com/ReAISJXJ">Reai_qj</a></strong> ·
-  <a href="https://github.com/ReAISJXJ/reai-shot/releases/latest">v1.0.0</a> ·
+  <a href="https://github.com/ReAISJXJ/reai-shot/releases/tag/v1.0.0">v1.0.0</a> ·
   <a href="LICENSE">MIT</a> ·
   <a href="README.en.md">English</a>
 </p>
@@ -24,11 +21,11 @@ ReAI Shot 是一款面向 **Seedance 2.6、Kling 4.5 Preview 和 PixVerse V7** �
 将以下指令发送给支持 Agent Skills 且可访问 GitHub 和本地文件的智能体。
 
 ```text
-请从以下仓库为当前用户安装 ReAI Shot。
-https://github.com/ReAISJXJ/reai-shot
+请为当前用户安装 ReAI Shot。
+github.com/ReAISJXJ/reai-shot
 技能位于 skills/reai-shot 目录。
-如已安装，请保留现有文件和本地修改。
-请核对 SKILL.md，返回版本和安装路径。
+如已安装，请保留本地修改。
+核对 SKILL.md，返回版本和路径。
 ```
 
 在 Codex 中，可使用 `$skill-installer` 从 [技能目录](https://github.com/ReAISJXJ/reai-shot/tree/main/skills/reai-shot) 安装。
@@ -70,8 +67,8 @@ $reai-shot 可灵 4.5，6 秒。
 室内小剧场，一个连续镜头。
 0–2.6s｜从两手间的票根缓缓抬镜。
 2.6–6s｜售票员抬头，轻声说“请进。”
-镜头随她的目光移向门边，门帘被掀开。
-只保留人声和门帘声，无配乐、无字幕。
+镜头随她的目光移向门边，门帘掀开。
+只留人声和门帘声，无配乐、无字幕。
 ```
 
 将输出正文粘贴到对应的视频平台。ReAI Shot 只生成文本，不上传素材或提交视频生成任务。
@@ -83,9 +80,10 @@ $reai-shot 可灵 4.5，6 秒。
 **多模态参考** · Seedance 2.6 · [值夜人的灯](examples/lamp-seedance-26.txt)
 
 ```text
-$reai-shot Seedance 2.6，新拍 12 秒。
+$reai-shot Seedance 2.6，12 秒。
+参考以下素材新拍一条横屏近景。
 @图片1 提供灯的外形。
-@视频1 提供手腕拧动开关的速度。
+@视频1 提供拧开关的速度。
 @音频1 提供值夜人的音色。
 灯亮后，值夜人才低声说“亮了。”
 ```
@@ -93,19 +91,22 @@ $reai-shot Seedance 2.6，新拍 12 秒。
 **首尾帧控制** · Kling 4.5 Preview · [鞋舌里的铜铃](examples/bell-kling-45.txt)
 
 ```text
-$reai-shot 可灵 4.5，36 秒一镜到底。
-首帧是鞋匠解鞋带，尾帧是桌角的铜铃。
-第 17 秒铜铃从鞋舌滚出，落桌响一声。
+$reai-shot 可灵 4.5，36 秒。
+一镜到底，从鞋匠解鞋带的首帧开始。
+第 17 秒，铜铃从鞋舌滚出。
+落桌只响一声，停在窗边。
 等铃停稳，她才说“还在这儿。”
+尾帧是桌角的铜铃，双手留在后景。
 ```
 
 **动作时序** · PixVerse V7 · [接力上坡](examples/relay-pixverse-v7.txt)
 
 ```text
-$reai-shot PixVerse V7，60 秒手绘接力。
+$reai-shot PixVerse V7，60 秒。
+手绘接力，全程只有一根接力棒。
 19.2 秒，绿衫左手抓牢接力棒。
-19.6 秒，黄衫松开右手。全程只有一根棒。
-45.3 秒，绿衫右脚过线，再逐步减速。
+19.6 秒，黄衫松开右手。
+45.3 秒，绿衫右脚过线，逐步减速。
 ```
 
 [全部 8 份提示词](examples/README.md) · [镜头与声音](skills/reai-shot/references/direction.md) · [连续性与局部修订](skills/reai-shot/references/continuity.md)
@@ -141,9 +142,9 @@ Kling 4.5 Preview 和 PixVerse V7
 她左手接稳后，他才松手。
 第 24 秒，她已把瓷片拿在胸前。
 她抬手，将瓷片对着窄窗轻轻转动。
-日光透过裂缝后，她才说“留着，补给我。”
-最后停在透光的裂纹。无配乐、无字幕。
-尽量少分段，每次生成单独给出一段正文。
+光透过裂缝，她才说“留着，补给我。”
+最后停在亮线上。无配乐、无字幕。
+尽量少分段，每次生成单独给出正文。
 ```
 
 </details>
