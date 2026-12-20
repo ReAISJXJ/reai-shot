@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="286" viewBox="0 0 1000 286" role="img" aria-labelledby="title desc">
+  <title id="title">ReAI Shot · 45-second prompt comparison by Reai_qj</title>
+  <desc id="desc">One 45-second scene, with the handoff complete at 24 seconds. Seedance 2.6 uses two clips, Kling 4.5 Preview uses five shots, and PixVerse V7 uses eight timed beats. Each number in a block gives its length in seconds.</desc>
+  <rect width="1000" height="286" rx="20" fill="#111722"/>
+  <g transform="translate(0 -96)" font-family="Inter, Helvetica Neue, Arial, sans-serif" fill="#f5f8ff">
+    <g font-size="20" font-weight="500" fill="#b9c6d8">
+      <text x="40" y="139" letter-spacing="2.2" font-size="17" font-weight="700">SECONDS</text>
+      <text x="240" y="139" text-anchor="start">0s</text>
+      <text x="384" y="139" text-anchor="middle">9s</text>
+      <text x="496" y="139" text-anchor="middle">16s</text>
+      <text x="624" y="139" text-anchor="middle" fill="#ffc478" font-weight="700">24s</text>
+      <text x="752" y="139" text-anchor="middle">32s</text>
+      <text x="816" y="139" text-anchor="middle">36s</text>
+      <text x="896" y="139" text-anchor="middle">41s</text>
+      <text x="960" y="139" text-anchor="end">45s</text>
+    </g>
+    <path stroke="#4c586d" fill="none" d="M240 154H960 M240 154v-8 M256 154v-4 M272 154v-4 M288 154v-4 M304 154v-4 M320 154v-4 M336 154v-4 M352 154v-4 M368 154v-4 M384 154v-8 M400 154v-4 M416 154v-4 M432 154v-4 M448 154v-4 M464 154v-4 M480 154v-4 M496 154v-8 M512 154v-4 M528 154v-4 M544 154v-4 M560 154v-4 M576 154v-4 M592 154v-4 M608 154v-4 M624 154v-8 M640 154v-4 M656 154v-4 M672 154v-4 M688 154v-4 M704 154v-4 M720 154v-4 M736 154v-4 M752 154v-8 M768 154v-4 M784 154v-4 M800 154v-4 M816 154v-8 M832 154v-4 M848 154v-4 M864 154v-4 M880 154v-4 M896 154v-8 M912 154v-4 M928 154v-4 M944 154v-4 M960 154v-8"/>
+    <g transform="translate(0 170)">
+      <text x="40" y="23" font-size="27" font-weight="700" letter-spacing="-0.5">Seedance 2.6</text>
+      <text x="40" y="49" font-size="21" fill="#a2efdb">2 clips</text>
+      <rect x="242" width="380" height="54" rx="6" fill="#a2efdb"/>
+      <rect x="626" width="332" height="54" rx="6" fill="#77cfbd"/>
+      <g text-anchor="middle" fill="#111722" font-size="26" font-weight="700">
+        <text x="432" y="36">24</text>
+        <text x="792" y="36">21</text>
+      </g>
+    </g>
+    <g transform="translate(0 236)">
+      <text x="40" y="23" font-size="27" font-weight="700" letter-spacing="-0.5">Kling 4.5</text>
+      <text x="40" y="49" font-size="21" fill="#b8d6ff">5 shots</text>
+      <rect x="242" width="140" height="54" rx="6" fill="#b8d6ff"/>
+      <rect x="386" width="236" height="54" rx="6" fill="#92b8ec"/>
+      <rect x="626" width="188" height="54" rx="6" fill="#b8d6ff"/>
+      <rect x="818" width="76" height="54" rx="6" fill="#92b8ec"/>
+      <rect x="898" width="60" height="54" rx="6" fill="#b8d6ff"/>
+      <g text-anchor="middle" fill="#111722" font-size="26" font-weight="700">
+        <text x="312" y="36">9</text>
+        <text x="504" y="36">15</text>
+        <text x="720" y="36">12</text>
+        <text x="856" y="36">5</text>
+        <text x="928" y="36">4</text>
+      </g>
+    </g>
+    <g transform="translate(0 302)">
+      <text x="40" y="23" font-size="27" font-weight="700" letter-spacing="-0.5">PixVerse V7</text>
+      <text x="40" y="49" font-size="21" fill="#d5caff">8 beats</text>
+      <rect x="242" width="76" height="54" rx="6" fill="#d5caff"/>
+      <rect x="322" width="60" height="54" rx="6" fill="#b6a7ec"/>
+      <rect x="386" width="108" height="54" rx="6" fill="#d5caff"/>
+      <rect x="498" width="124" height="54" rx="6" fill="#b6a7ec"/>
+      <rect x="626" width="124" height="54" rx="6" fill="#d5caff"/>
+      <rect x="754" width="60" height="54" rx="6" fill="#b6a7ec"/>
+      <rect x="818" width="76" height="54" rx="6" fill="#d5caff"/>
+      <rect x="898" width="60" height="54" rx="6" fill="#b6a7ec"/>
+      <g text-anchor="middle" fill="#111722" font-size="26" font-weight="700">
+        <text x="280" y="36">5</text>
+        <text x="352" y="36">4</text>
+        <text x="440" y="36">7</text>
+        <text x="560" y="36">8</text>
+        <text x="688" y="36">8</text>
+        <text x="784" y="36">4</text>
+        <text x="856" y="36">5</text>
+        <text x="928" y="36">4</text>
+      </g>
+    </g>
+    <path d="M616 150h16v8l-8 8-8-8z" fill="#ffc478"/>
+    <path d="M624 164V363" stroke="#ffc478" stroke-width="2"/>
+  </g>
+</svg>

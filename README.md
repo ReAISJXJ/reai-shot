@@ -1,74 +1,179 @@
-# ReAI Shot
+<h1 align="center">
+  <img src="docs/assets/reai-shot.svg" width="68" height="68" alt=""><br>
+  ReAI Shot
+</h1>
 
-**视频提示词导演** · 作者 **[Reai_qj](https://github.com/ReAISJXJ)** · GitHub **[@ReAISJXJ](https://github.com/ReAISJXJ)** · [署名与权益](skills/reai-shot/NOTICE.md)
+<p align="center">
+  <strong>视频生成提示词编写与校对工具</strong><br>
+  作者 <strong><a href="https://github.com/ReAISJXJ">Reai_qj</a></strong> ·
+  <a href="https://github.com/ReAISJXJ/reai-shot/releases/latest">v1.0.0</a> ·
+  <a href="LICENSE">MIT</a> ·
+  <a href="README.en.md">English</a>
+</p>
 
-[English](README.en.md) · [下载技能 ZIP](https://github.com/ReAISJXJ/reai-shot/releases/latest) · [可复制示例](examples/README.md) · [MIT 许可](LICENSE)
+ReAI Shot 是一款面向 **Seedance 2.6、Kling 4.5 Preview 和 PixVerse V7** 的 [Agent Skill](skills/reai-shot/SKILL.md)。它将脚本、分镜和参考素材整理成视频提示词，可按目标模型调整镜头划分、素材引用和声画时序，同时保留原始对白和动作顺序。
 
-用 `$reai-shot` 把一段戏、几张参考图或一条待修的视频，写成 **Seedance 2.6、Kling 4.5 Preview、PixVerse V7** 各自适用的提示词。可以只写一条，也可以把同一场戏迁移到三种模型，保留对白、动作顺序和首尾状态。
-
-这是独立的 Agent Skill。日常写词只需能读取技能文件的智能体。无需另装导演技能、配置 API 密钥或安装 Python。技能不自动上传素材或提交视频任务。
-
-## 同一片瓷，三种写法
-
-> $reai-shot 用 16:9 拍 45 秒。白围裙始终在窑边，右手夹着一片瓷。蓝围裙从桌边问“要扔吗？”，走近用左手接过。迎光看清裂缝后，她才说“留着，补给我。”最后停在透光的裂纹。只要现场声，不加字幕。分别写给三个模型，尽量一次生成。
-
-| 模型 | 这场戏怎么拍 | 直接打开正文 |
-| --- | --- | --- |
-| PixVerse V7 | 一条 45 秒。交接和裂缝透光分别给时间提示，切点写明 | [8 个时间段](examples/kiln-pixverse-v7.txt) |
-| Kling 4.5 Preview | 一条 45 秒。用 5 镜跟着同一片瓷，保留拿稳再松手的过程 | [5 镜连戏](examples/kiln-kling-45.txt) |
-| Seedance 2.6 | 两条共 45 秒。第一条在交接后停住，第二条从她左手已拿稳开始 | [24 秒](examples/kiln-seedance-26-a.txt) + [21 秒](examples/kiln-seedance-26-b.txt) |
-
-拆成两条独立文生时，人物或器物外观可能漂移。有实际回片就按前一条的真实尾态重新核对。以上均为写作示例，尚未进行平台视频生成评测。
+[安装](#安装) · [快速开始](#快速开始) · [使用示例](#使用示例) · [提示词对比](#提示词对比) · [更新](#更新)
 
 ## 安装
 
-在目标项目目录执行以下命令。需要 Node.js 与 Git。
+以下三种方式任选其一。编写提示词无需配置视频平台 API 密钥。
 
-```sh
-npx skills add ReAISJXJ/reai-shot --skill reai-shot -a codex --project
+### 通过 Agent 安装
+
+将以下指令发送给支持 Agent Skills 且可访问 GitHub 和本地文件的智能体。
+
+```text
+请从以下仓库为当前用户安装 ReAI Shot。
+https://github.com/ReAISJXJ/reai-shot
+技能位于 skills/reai-shot 目录。
+如已安装，请保留现有文件和本地修改。
+请核对 SKILL.md，返回版本和安装路径。
 ```
 
-要让所有本地项目都能用，将 `--project` 换成 `--global`。也可以在 [Releases](https://github.com/ReAISJXJ/reai-shot/releases/latest) 下载名为 `reai-shot-v版本号.zip` 的附件，把其中的 `reai-shot` 目录解压到用户目录下的 `.agents/skills/`，或从源码复制 [skills/reai-shot](skills/reai-shot)。确认最终结构为 `.agents/skills/reai-shot/SKILL.md`。已有同名自定义版时先备份，避免安装多份同名技能。未刷新时重新打开会话。
+在 Codex 中，可使用 `$skill-installer` 从 [技能目录](https://github.com/ReAISJXJ/reai-shot/tree/main/skills/reai-shot) 安装。
 
-## 直接试用
+### 通过命令行安装
 
-- **一镜到底**　`$reai-shot 可灵 4.5，A 首图、C 尾图、B 给中间动作。单次 36 秒，17 秒铜铃落桌，响了才说“还在这儿。”只给素材放法和可复制正文。`
-- **改原片**　`$reai-shot 方舟 Seedance 2.6，@视频1 是 22 秒横屏。只把 12 到 17 秒右边保安的别针改成 @图片1 的样子。保留原声和其他人的别针。`
-- **节拍和视点**　`$reai-shot PixVerse V7，60 秒二维接力。19.2 秒接手，19.6 秒放手，45.3 秒过线。只保留风声、脚步和呼吸。`
-- **只修一处**　`$reai-shot 检查这版提示词里为什么铃声没响人物就回头。只重写有问题的时间段，其他句子保持原样。`
-
-默认用简体中文交付，摄影术语可附英文。可指定全英文或全中文。默认无配乐、无额外字幕，用户指定音乐、字幕或静音时按要求改写。
-
-## 版本与入口
-
-以下是 2026-12-20 核对的常规单条手动时长。网页版、API、第三方接入与灰度权限可能不同，点击指南可查看官方依据与已知差异。
-
-| 生成目标 | 单条时长 | 重点 |
-| --- | --- | --- |
-| [Seedance 2.6](skills/reai-shot/references/seedance-26.md) | 4–30 秒 | 区分参考新拍、原片编辑和延长，分清首尾帧与全模态参考 |
-| [Kling 4.5 Preview](skills/reai-shot/references/kling-45.md) | 3–45 秒 | 网页 Keyframes 用文本、首帧或首尾帧，中间姿势写入过程 |
-| [PixVerse V7](skills/reai-shot/references/pixverse-v7.md) | 3–60 秒 | 关键时刻可用 0.1 秒提示，区分网页引用与 Fusion 标签 |
-
-[场面与声音](skills/reai-shot/references/direction.md)涵盖接触、轴线、表演、镜位和声画同步。[衔接与返修](skills/reai-shot/references/continuity.md)涵盖长片分段、循环、跨模型迁移和局部修改。模型名属于各自提供方，本项目为独立社区工具。
-
-## 可选的本地检查
-
-Python 3.10+，仅用标准库。以下命令从仓库根目录执行。
+在项目根目录运行 [skills CLI](https://github.com/vercel-labs/skills#quick-start)，将技能安装到当前 Codex 项目。需要 Node.js 22.20.0 或更高版本及 Git。
 
 ```sh
-python -X utf8 skills/reai-shot/scripts/check_prompt.py examples/bell-kling-45.txt --model kling --seconds 36 --one-take --line "还在这儿。" --no-refs
+npx skills add ReAISJXJ/reai-shot -a codex --project
+```
+
+如需在所有项目中使用，将 `--project` 换成 `--global`。
+
+<details>
+<summary><strong>手动安装 ZIP</strong></summary>
+
+1. 下载 [reai-shot-v1.0.0.zip](https://github.com/ReAISJXJ/reai-shot/releases/download/v1.0.0/reai-shot-v1.0.0.zip)，解压后保留完整的 `reai-shot` 文件夹。
+2. 将该文件夹复制到 Codex 的用户技能目录。Windows 使用 `%USERPROFILE%\.agents\skills`，macOS 和 Linux 使用 `~/.agents/skills`。目录不存在时先创建。
+3. 检查 `reai-shot/SKILL.md` 是否存在。`references`、`agents` 和 `scripts` 应与 `SKILL.md` 同级。
+
+</details>
+
+## 快速开始
+
+在已安装技能的项目里新建 Codex 会话，输入 `$reai-shot` 和拍摄要求。
+
+```text
+$reai-shot 可灵 4.5，6 秒。
+小剧场入口，一镜到底。
+镜头从票根抬到售票员的脸。
+她只说“请进。”无配乐、无字幕。
+只输出视频提示词。
+```
+
+**示例输出**
+
+```text
+室内小剧场，一个连续镜头。
+0–2.6s｜从两手间的票根缓缓抬镜。
+2.6–6s｜售票员抬头，轻声说“请进。”
+镜头随她的目光移向门边，门帘被掀开。
+只保留人声和门帘声，无配乐、无字幕。
+```
+
+将输出正文粘贴到对应的视频平台。ReAI Shot 只生成文本，不上传素材或提交视频生成任务。
+
+## 使用示例
+
+将下列指令发送给 Agent，点击片名查看对应的完整提示词。使用参考素材时，请提供自己的文件，并将示例标签替换为实际标签。
+
+**多模态参考** · Seedance 2.6 · [值夜人的灯](examples/lamp-seedance-26.txt)
+
+```text
+$reai-shot Seedance 2.6，新拍 12 秒。
+@图片1 提供灯的外形。
+@视频1 提供手腕拧动开关的速度。
+@音频1 提供值夜人的音色。
+灯亮后，值夜人才低声说“亮了。”
+```
+
+**首尾帧控制** · Kling 4.5 Preview · [鞋舌里的铜铃](examples/bell-kling-45.txt)
+
+```text
+$reai-shot 可灵 4.5，36 秒一镜到底。
+首帧是鞋匠解鞋带，尾帧是桌角的铜铃。
+第 17 秒铜铃从鞋舌滚出，落桌响一声。
+等铃停稳，她才说“还在这儿。”
+```
+
+**动作时序** · PixVerse V7 · [接力上坡](examples/relay-pixverse-v7.txt)
+
+```text
+$reai-shot PixVerse V7，60 秒手绘接力。
+19.2 秒，绿衫左手抓牢接力棒。
+19.6 秒，黄衫松开右手。全程只有一根棒。
+45.3 秒，绿衫右脚过线，再逐步减速。
+```
+
+[全部 8 份提示词](examples/README.md) · [镜头与声音](skills/reai-shot/references/direction.md) · [连续性与局部修订](skills/reai-shot/references/continuity.md)
+
+## 提示词对比
+
+三个版本使用同一份纯文本输入。**《透光》** 全长 45 秒，画幅为 16:9。女陶工从同伴手中接过一片瓷，举向窗户。看见日光穿过裂缝后，她才说“留着，补给我。”
+
+![《透光》45 秒时间轴。Seedance 分两次生成，Kling 安排五个镜头，PixVerse 标记八个时间段。](docs/assets/timeline.svg)
+
+图中每格的数字表示时长，单位为秒。第 24 秒，女陶工已经接稳瓷片。橙线标出这个交接点。
+
+| 模型与全文 | 同一动作的提示词节选 |
+| --- | --- |
+| **Seedance 2.6**<br>[24s](examples/kiln-seedance-26-a.txt) + [21s](examples/kiln-seedance-26-b.txt) | 第二段 `8–12秒`<br>窗光穿过裂缝，显出一线暖光。她手腕停住，`<轻吸气>`，镜头停到能看清整道亮线。 |
+| **Kling 4.5 Preview**<br>[5 个镜头](examples/kiln-kling-45.txt) | `SHOT 3 — 00:24–00:36`<br>镜头跟着抬高，直到窄窗来到瓷片背后。她只转动手腕，釉面反光滑开，一线暖色日光从裂缝穿出来。 |
+| **PixVerse V7**<br>[8 个时间段](examples/kiln-pixverse-v7.txt) | `32.0–36.0s`<br>在 32.4s，日光第一次穿过斜裂缝，透出极细的暖线。手指停稳，她短短吸了口气。 |
+
+- [Seedance 2.6](skills/reai-shot/references/seedance-26.md) 单条 4–30 秒，示例按交接动作分成两条。第二条从左手已接稳瓷片开始，重新计时。第 8 秒对应全片第 32 秒。
+- [Kling 4.5 Preview](skills/reai-shot/references/kling-45.md) 单条 3–45 秒，示例在一条提示词中安排五个镜头。第三镜从肩后跟随抬手动作，第四镜切回面部反应。
+- [PixVerse V7](skills/reai-shot/references/pixverse-v7.md) 单条 3–60 秒，示例把整场戏划成八个时间段。第 32.4 秒透光，第 37 秒开口，连续动作可以跨越多个时间段。
+
+<details>
+<summary><strong>复用同一份输入</strong></summary>
+
+```text
+$reai-shot 分别为 Seedance 2.6、
+Kling 4.5 Preview 和 PixVerse V7
+编写同一场戏的提示词。
+45 秒，16:9，写实陶坊，纯文生。
+白围裙站在窑边，右手拿着一片瓷。
+蓝围裙在桌边问“要扔吗？”，走近。
+她左手接稳后，他才松手。
+第 24 秒，她已把瓷片拿在胸前。
+她抬手，将瓷片对着窄窗轻轻转动。
+日光透过裂缝后，她才说“留着，补给我。”
+最后停在透光的裂纹。无配乐、无字幕。
+尽量少分段，每次生成单独给出一段正文。
+```
+
+</details>
+
+时长范围于 2026-12-20 核对，实际选项以所用平台为准。本例仅比较提示词结构，未实测视频生成效果。
+
+## 更新
+
+使用 CLI 安装后，可在项目根目录查看安装状态，并单独更新 ReAI Shot。
+
+```sh
+npx skills list --project -a codex
+npx skills update reai-shot --project
+```
+
+全局安装请改用 `--global`。通过 Agent 或 ZIP 安装的用户可对照 [发布记录](https://github.com/ReAISJXJ/reai-shot/releases)，备份本地修改后，在原路径替换技能目录。仅更新 README 时无需重装。
+
+## 开发与贡献
+
+[离线检查器](skills/reai-shot/references/checks.md) 使用 Python 3.10+ 标准库，可检查时间轴、对白和素材标签。在源码仓库根目录执行以下命令运行测试并构建安装包。
+
+```sh
 python -X utf8 -B -m unittest discover -s tests -v
 python -X utf8 tools/package.py
 ```
 
-[检查器用法](skills/reai-shot/references/checks.md)说明支持的时间格式、原句与标签核对。它无法验证真实口型、动作、声音或平台受理结果。打包命令将独立技能 ZIP 和 SHA-256 校验清单写入 `dist/`。
+如需报告问题，请在 [Issues](https://github.com/ReAISJXJ/reai-shot/issues) 提供模型版本、使用入口、复现步骤和预期结果。请移除未公开素材、账户信息和密钥。
 
-## 署名与授权
+## 许可证与署名
 
-© 2026 [Reai_qj（ReAISJXJ）](https://github.com/ReAISJXJ)。项目采用 [MIT 许可](LICENSE)，允许修改、再分发与商用。复制项目或实质性部分时须保留版权声明和许可声明。使用本工具创作的普通提示词和视频无需额外添加署名或水印。模型服务与第三方素材的使用依各自条款。
+© 2026 **[Reai_qj](https://github.com/ReAISJXJ)**（[@ReAISJXJ](https://github.com/ReAISJXJ)）。本项目采用 [MIT 许可证](LICENSE)，允许修改、再分发和商用。复制项目或其实质性部分时须保留版权与许可声明。使用本工具创作的普通提示词和成片无需额外署名或水印。
 
-推荐引用 **[ReAI Shot](https://github.com/ReAISJXJ/reai-shot) by [Reai_qj](https://github.com/ReAISJXJ)**。详见[署名与权益](skills/reai-shot/NOTICE.md)和[引用信息](CITATION.cff)。
-
-## 贡献
-
-如遇入口更新，请在 [Issues](https://github.com/ReAISJXJ/reai-shot/issues) 附上模型、入口、日期、官方依据和最短可复现文字。请移除未公开素材、账户信息与密钥。修改时同步更新对应指南、示例与测试。代码、指南和原创文字示例按 [MIT](LICENSE) 提供。
+[署名与权益](skills/reai-shot/NOTICE.md) · [引用信息](CITATION.cff)
