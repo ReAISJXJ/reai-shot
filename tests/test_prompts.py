@@ -17,7 +17,8 @@ def read_example(name):
 
 class TimelineTests(unittest.TestCase):
     def test_channel_limits(self):
-        for model, minimum, maximum in (("seedance", 4, 30), ("kling", 3, 45), ("pixverse", 3, 60)):
+        for model, minimum, maximum in (("seedance", 4, 30), ("kling", 3, 45),
+                                        ("pixverse", 3, 60), ("happywan", 2, 45)):
             for secs in (minimum - 1, minimum, maximum, maximum + 1):
                 with self.subTest(model=model, seconds=secs):
                     _, errors = check(f"0–{secs}秒｜窗上水汽缓慢散去。", model, secs)
@@ -77,6 +78,56 @@ class TimelineTests(unittest.TestCase):
         self.assertTrue(check(text.replace(" 的", "的"), "pixverse", 8, fusion=True)[1])
         self.assertFalse(check(text.replace(" 的", "的"), "pixverse", 8)[1])
         self.assertTrue(check(text, "seedance", 8, fusion=True)[1])
+
+
+class HappyWanTests(unittest.TestCase):
+    def test_numbered_shots_and_nested_cues(self):
+        text = ("01｜0.0–2.5秒｜侧面\n先听见脚步。\n"
+                "02｜2.5–5.0秒｜移动跟拍\n2.5至3.0秒，她停了一下。\n"
+                "03 | 5–6s | 停稳。")
+        self.assertEqual(check(text, "happywan", 6), (3, []))
+        self.assertTrue(check(text, "happywan", 6, one_take=True)[1])
+        for bad in ("2.4至3.0秒", "2.5至5.1秒", "2.6至2.5秒"):
+            with self.subTest(cue=bad):
+                self.assertTrue(check(text.replace("2.5至3.0秒", bad), "happywan", 6)[1])
+        for bad in ("2.6–5.0", "2.4–5.0", "2.5–x", "2.5–2.5"):
+            with self.subTest(span=bad):
+                self.assertTrue(check(text.replace("2.5–5.0", bad), "happywan", 6)[1])
+
+    def test_unmarked_ranges_still_detect_overlaps(self):
+        self.assertTrue(check("0–4秒，起身。\n2–5秒，停住。", "happywan", 5)[1])
+        self.assertTrue(check("01｜0–4秒｜甲\n02｜3–5秒｜乙", "happywan", 5)[1])
+        self.assertTrue(check("01｜0–4秒｜甲\n2–3秒｜乙", "happywan", 4)[1])
+
+    def test_reference_classes_and_literal_text(self):
+        text = ("@图1 管造型，@视频1 管动作，@音频1 管音色。\n"
+                "阶段 1｜0–3s｜说“@图2”。\n阶段 2｜3–4s｜听着。")
+        refs = ["@图1", "@视频1", "@音频1"]
+        self.assertEqual(check(text, "happywan", 4, one_take=True, lines=["@图2"],
+                               refs=refs), (2, []))
+        self.assertTrue(check(text, "happywan", 4, refs=refs[:-1])[1])
+        self.assertTrue(check(text, "happywan", 4, lines=["@图1"])[1])
+        self.assertTrue(check(text, "happywan", 4, fusion=True)[1])
+
+    def test_reference_limits_and_character_budget(self):
+        for tag, maximum in (("图", 50), ("图片", 50), ("Image", 50),
+                             ("视频", 10), ("Video", 10), ("音频", 10), ("Audio", 10)):
+            for index in (0, 1, maximum, maximum + 1):
+                ref = f"@{tag}{index}"
+                with self.subTest(ref=ref):
+                    errs = check(f"0–2秒｜{ref} 参考。", "happywan", 2, refs=[ref])[1]
+                    self.assertEqual(not errs, 1 <= index <= maximum)
+        short = "0–2秒｜".ljust(25_000, "字")
+        self.assertFalse(check(short, "happywan", 2)[1])
+        self.assertTrue(check(short + "。", "happywan", 2)[1])
+
+    def test_cli_works_with_stdin_and_detects_a_changed_line(self):
+        cli = [sys.executable, "-X", "utf8", str(SCRIPTS / "check_prompt.py"), "-",
+               "--model", "happywan", "--seconds", "45", "--ref", "@图1", "--line", "好。"]
+        for line, expected in (("好。", 0), ("好！", 1)):
+            text = f"01｜0–20秒｜@图1 外观。\n02｜20–45秒｜说“{line}”。"
+            result = subprocess.run(cli, input=text.encode(), capture_output=True)
+            self.assertEqual(result.returncode, expected, result.stderr.decode())
 
 
 class ExampleTests(unittest.TestCase):

@@ -10,17 +10,22 @@ from decimal import Decimal
 from pathlib import Path
 
 # Manual output length for a single generation, checked 2026-12-20.
-DURATIONS = {"seedance": (4, 30), "kling": (3, 45), "pixverse": (3, 60)}
+DURATIONS = {"seedance": (4, 30), "kling": (3, 45), "pixverse": (3, 60),
+             "happywan": (2, 45)}
+WAN_MEDIA = re.compile(r"@(图|图片|视频|音频|Image|Video|Audio)(\d+)", re.I)
+WAN_LIMITS = {"图": 50, "图片": 50, "image": 50, "视频": 10, "video": 10,
+              "音频": 10, "audio": 10}
 STAMP = r"(?:\d+:)?\d+(?:\.\d+)?"
 SPAN = re.compile(
     rf"^\s*(?:[-*]\s+)?(?:\*{{2}})?(?:"
-    rf"(?P<kind>SHOT|镜头|阶段|PHASE)\s*(?P<num>\d+)\s*[:：|｜—–-]?\s*)?"
+    rf"(?P<kind>SHOT|镜头|阶段|PHASE)\s*(?P<num>\d+)\s*[:：|｜—–-]?\s*|"
+    rf"(?P<index>\d+)\s*[|｜]\s*)?"
     rf"[\[【(（]?\s*(?P<start>{STAMP})\s*(?:s|秒)?\s*[-–—~～至]\s*"
     rf"(?P<end>{STAMP})\s*(?:s|秒)?(?=$|[\s\]】)）|｜:：,，。*])", re.I
 )
 TIMED_PREFIX = re.compile(
     r"^\s*(?:[-*]\s+)?(?:\*{2})?(?:(?:SHOT|镜头|PHASE|阶段)\s*\d+\b|"
-    r"[\[【(（]?\s*\d[\d.:]*\s*(?:s|秒)?\s*[-–—~～至])", re.I
+    r"\d+\s*[|｜]\s*\d|[\[【(（]?\s*\d[\d.:]*\s*(?:s|秒)?\s*[-–—~～至])", re.I
 )
 QUOTED = re.compile(r'“([^”\n]*)”|「([^」\n]*)」|‘([^’\n]*)’|"([^"\n]*)"')
 TAG = re.compile(r"@(?:(?:图片|视频|音频|图|声音)\d+|[a-zA-Z0-9_][a-zA-Z0-9_-]*)")
@@ -44,6 +49,7 @@ def timeline(text, total, one_take):
     """Read only primary ranges at the start of a line, never inline cues."""
     errors, count, shots = [], 0, 0
     tail = Decimal(0)
+    shot_start = None
     rows = text.splitlines()
     for row, line in enumerate(rows, 1):
         m = SPAN.match(line)
@@ -55,13 +61,22 @@ def timeline(text, total, one_take):
             if TIMED_PREFIX.match(line):
                 errors.append(f"第 {row} 行时间格式无法识别")
             continue
-        if (m["kind"] or "").lower() in ("shot", "镜头"):
-            shots += 1
         try:
             start, end = as_seconds(m["start"]), as_seconds(m["end"])
         except ValueError as exc:
             errors.append(f"第 {row} 行{exc}")
             continue
+        # A prose cue inside a numbered shot can itself start with a time
+        # range. It must fit that shot and must not advance the main clock.
+        numbered = bool(m["kind"] or m["index"])
+        if (not numbered and shot_start is not None and start < tail
+                and line[m.end():].lstrip().startswith(("，", ","))):
+            if not shot_start <= start < end <= tail:
+                errors.append(f"第 {row} 行动作区间超出当前镜头或时间倒序")
+            continue
+        if m["index"] or (m["kind"] or "").lower() in ("shot", "镜头"):
+            shots += 1
+        shot_start = start if numbered else None
         count += 1
         body = line[m.end():].strip(" \t:：|｜,，。()（）[]【】*-—")
         following = rows[row].strip() if row < len(rows) else ""
@@ -95,8 +110,19 @@ def check(text, model, seconds, *, one_take=False, lines=None, refs=None, fusion
                           if pair[0] != pair[1]), min(len(actual), len(lines)) + 1)
             errors.append(f"引文顺序或原文不符，从第 {first} 句核对，"
                           f"期望 {len(lines)} 句，读到 {len(actual)} 句")
-    tags = [m for m in TAG.finditer(text) if not POINT_CUE.match(text, m.start())]
+    # Literal handles in spoken lines or quoted screen text do not bind media.
+    tag_text = QUOTED.sub("", text) if model == "happywan" else text
+    tags = [m for m in TAG.finditer(tag_text) if not POINT_CUE.match(tag_text, m.start())]
     used = {m[0] for m in tags}
+    if model == "happywan":
+        if len(text) > 25_000:
+            errors.append("HappyWan 百炼提示词超过 25,000 字符，可能被截断")
+        for tag in sorted(used):
+            media = WAN_MEDIA.fullmatch(tag)
+            if media:
+                limit = WAN_LIMITS[media[1].lower()]
+                if not 1 <= Decimal(media[2]) <= limit:
+                    errors.append(f"{tag} 超出 HappyWan 参考编号范围 1–{limit}")
     if model == "kling" and used:
         errors.append("可灵 4.5 Preview 网页只用文字或首尾槽，请检查正文里的 @ 绑定")
     if refs is not None:

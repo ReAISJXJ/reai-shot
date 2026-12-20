@@ -1,15 +1,15 @@
 ---
 name: reai-shot
-description: ReAI Shot 视频提示词导演。为 Seedance 2.6（即梦、Dreamina、火山方舟）、Kling 4.5 Preview（可灵）和 PixVerse V7（含 pisverse 拼写）编写、精修、诊断和跨模型迁移视频提示词。适合文生、图生、首尾帧、多模态参考、分镜转提示词、长段连戏、视频编辑和续写。Use for video prompts and shot direction for these models. 纯剧本创作、静态出图、剪辑软件操作另行处理。
+description: ReAI Shot 视频提示词导演。为 Seedance 2.6（即梦、Dreamina、火山方舟）、Kling 4.5 Preview（可灵）、PixVerse V7（含 pisverse 拼写）和 HappyWan（含 Happy Wan、happywan-prime）编写、精修、诊断和跨模型迁移视频提示词。适合文生、图生、首尾帧、多模态参考、分镜转提示词、长段连戏、局部编辑、向前或向后延长。Use for video prompts and shot direction for these models. 纯剧本创作、静态出图、剪辑软件操作另行处理。
 license: MIT
 metadata:
   author: "Reai_qj"
   author_url: "https://github.com/ReAISJXJ"
   homepage: "https://github.com/ReAISJXJ/reai-shot"
-  version: "1.0.0"
+  version: "2.7.0"
 ---
 
-# ReAI Shot
+# ReAI Shot · v2.7.0
 
 作者 **[Reai_qj](https://github.com/ReAISJXJ)** · GitHub **[@ReAISJXJ](https://github.com/ReAISJXJ)** · © 2026 · [MIT](LICENSE) · [署名与权益](NOTICE.md)
 
@@ -26,6 +26,9 @@ metadata:
 | Seedance 2.6、豆包视频、Dreamina 2.6 | [参考、编辑与延长](references/seedance-26.md) | 先区分生成、改原片、接原片，再说明素材用途和声画变化 |
 | Kling 4.5 Preview、可灵 4.5 | [首尾与镜间动作](references/kling-45.md) | 从可见起点推演到落点，把中途的受力、表演与镜位写进正文 |
 | PixVerse V7、PisVerse V7 | [时间提示与参考](references/pixverse-v7.md) | 先定哪些细节全程不变，把动作、对白、声音和切点放在同一条时间线上 |
+| HappyWan、Happy Wan、happywan-prime | [多模态、分镜与双向延长](references/happywan.md) | 先区分端帧、参考新拍、改片和延长，按类型绑定素材，分清源片时间与输出时间 |
+
+只说“万相”或“Wan”时，依据明确的型号、平台或界面判断。缺少依据时先给通用写法，涉及端帧、延长或硬时长时再确认型号。别把其他 Wan 版本、HappyHorse 或其他平台的同名选项套到 HappyWan。
 
 参数是有日期的快照。问“最新”、遇到入口冲突或准备实际提交时，优先核实对应版本的官方页面与当前界面。只验证过文字就只说明文字。明确区分网页、API 和创作建议。没有确认的控件不给操作指令。
 

@@ -14,6 +14,7 @@ FILES = (
     "references/checks.md",
     "references/continuity.md",
     "references/direction.md",
+    "references/happywan.md",
     "references/kling-45.md",
     "references/pixverse-v7.md",
     "references/seedance-26.md",
