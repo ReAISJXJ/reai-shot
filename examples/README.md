@@ -1,6 +1,8 @@
 # 示例索引
 
-[回到项目](../README.md) · [模型选择](../skills/seedance/SKILL.md)
+ReAI Shot · 作者 [Reai_qj](https://github.com/ReAISJXJ) · [MIT](../LICENSE) · [署名与权益](../skills/reai-shot/NOTICE.md)
+
+[回到项目](../README.md) · [模型选择](../skills/reai-shot/SKILL.md)
 
 每个 TXT 文件只放一条生成的提示词。端图、声线和其他参考素材按下表准备，包内没有实拍素材。带素材的示例展示写法，使用时请替换成自己实际上传后得到的标签。时间戳是表演和拍摄目标，示例未生成视频。
 
@@ -29,7 +31,7 @@
 在仓库根目录执行
 
 ```sh
-python -X utf8 skills/seedance/scripts/check_prompt.py examples/label-pixverse-fusion.txt --model pixverse --seconds 15 --one-take --fusion --ref "@Tin" --ref "@Move" --ref "@Beat"
+python -X utf8 skills/reai-shot/scripts/check_prompt.py examples/label-pixverse-fusion.txt --model pixverse --seconds 15 --one-take --fusion --ref "@Tin" --ref "@Move" --ref "@Beat"
 ```
 
 若标签改成了 `@tin` 或缺少后面的半角空格，检查器会指出对应问题。它只核对文本，不访问文件里提到的素材。

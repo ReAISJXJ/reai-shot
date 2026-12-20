@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# ReAI Shot by Reai_qj (https://github.com/ReAISJXJ)
+# SPDX-FileCopyrightText: 2026 ReAISJXJ (Reai_qj)
+# SPDX-License-Identifier: MIT
 """Check one timed prompt offline. Does not generate a video or call an API."""
 import argparse
 import re

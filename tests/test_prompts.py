@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPTS = ROOT / "skills" / "seedance" / "scripts"
+SCRIPTS = ROOT / "skills" / "reai-shot" / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 from check_prompt import check  # noqa: E402
 

@@ -1,4 +1,0 @@
-interface:
-  display_name: "Seedance · 视频提示词导演"
-  short_description: "为 Seedance、可灵和 PixVerse 编写、迁移与修订镜头和声音提示词"
-  default_prompt: "用 $seedance 把这段素材写成目标模型可直接使用的视频提示词，保留对白、动作顺序和首尾画面。"

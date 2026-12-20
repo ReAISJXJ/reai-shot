@@ -5,9 +5,10 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILL = ROOT / "skills" / "seedance"
+SKILL = ROOT / "skills" / "reai-shot"
 FILES = (
     "LICENSE",
+    "NOTICE.md",
     "SKILL.md",
     "agents/openai.yaml",
     "references/checks.md",
@@ -26,13 +27,13 @@ def build(folder):
     if not version:
         raise ValueError("Expected a semantic version in SKILL.md")
     folder.mkdir(parents=True, exist_ok=True)
-    archive = folder / f"seedance-v{version[1]}.zip"
+    archive = folder / f"reai-shot-v{version[1]}.zip"
     with zipfile.ZipFile(archive, "w") as out:
         for name in FILES:
             source = SKILL / name
             if source.is_symlink() or not source.resolve().is_relative_to(SKILL.resolve()):
                 raise ValueError(f"Invalid package path: {name}")
-            item = zipfile.ZipInfo("seedance/" + name, (2026, 12, 20, 0, 0, 0))
+            item = zipfile.ZipInfo("reai-shot/" + name, (2026, 12, 20, 0, 0, 0))
             item.create_system = 3
             item.external_attr = 0o100644 << 16
             # Pin newlines and store bytes to avoid compressor version differences.

@@ -1,18 +1,25 @@
 ---
-name: seedance
-description: 为 Seedance 2.6（即梦、Dreamina、火山方舟）、Kling 4.5 Preview（可灵）和 PixVerse V7（含 pisverse 拼写）编写、精修、诊断和跨模型迁移视频提示词。适合文生、图生、首尾帧、多模态参考、分镜转提示词、长段连戏、视频编辑和续写。Use for video prompts and shot direction for these models. 纯剧本创作、静态出图、剪辑软件操作另行处理。
+name: reai-shot
+description: ReAI Shot 视频提示词导演。为 Seedance 2.6（即梦、Dreamina、火山方舟）、Kling 4.5 Preview（可灵）和 PixVerse V7（含 pisverse 拼写）编写、精修、诊断和跨模型迁移视频提示词。适合文生、图生、首尾帧、多模态参考、分镜转提示词、长段连戏、视频编辑和续写。Use for video prompts and shot direction for these models. 纯剧本创作、静态出图、剪辑软件操作另行处理。
 license: MIT
 metadata:
+  author: "Reai_qj"
+  author_url: "https://github.com/ReAISJXJ"
+  homepage: "https://github.com/ReAISJXJ/reai-shot"
   version: "1.0.0"
 ---
 
-# Seedance · 视频提示词导演
+# ReAI Shot
+
+作者 **[Reai_qj](https://github.com/ReAISJXJ)** · GitHub **[@ReAISJXJ](https://github.com/ReAISJXJ)** · © 2026 · [MIT](LICENSE) · [署名与权益](NOTICE.md)
+
+以上署名属于技能本身。除非用户要求，视频画面、对白与提示词正文不添加作者名或项目标记。
 
 先弄清观众在哪一刻该看见或听见什么，再用目标入口能表达的方式写出来。默认交付能直接粘贴的正文。仅改稿、只诊断、只要分镜、只要某一镜时，按指定范围作答。写提示词本身无需联网、安装软件、上传素材或消耗视频额度。
 
 ## 选择入口
 
-按本轮明确的模型、版本、入口与已有素材选一份指南。跨平台时逐份读取。仅点名 `$seedance` 且没有其他线索时先按 Seedance 2.6 写。点名“即梦里的可灵”仍走可灵，第三方界面的实际槽位优先。用户指定旧版或其他型号时保留该版本，只沿用通用拍法，按对应文档或用户界面核实区别。
+按本轮明确的模型、版本、入口与已有素材选一份指南。跨平台时逐份读取。仅点名 `$reai-shot` 且没有其他线索时先按 Seedance 2.6 写。点名“即梦里的可灵”仍走可灵，第三方界面的实际槽位优先。用户指定旧版或其他型号时保留该版本，只沿用通用拍法，按对应文档或用户界面核实区别。
 
 | 目标 | 按需阅读 | 写作起点 |
 | --- | --- | --- |

@@ -60,12 +60,12 @@ class DistributionTests(unittest.TestCase):
                              f"{digest}  {first.name}")
             with zipfile.ZipFile(first) as package:
                 self.assertIsNone(package.testzip())
-                self.assertEqual(package.namelist(), ["seedance/" + p for p in FILES])
+                self.assertEqual(package.namelist(), ["reai-shot/" + p for p in FILES])
                 for name in FILES:
-                    self.assertEqual(package.read("seedance/" + name).decode("utf-8"),
+                    self.assertEqual(package.read("reai-shot/" + name).decode("utf-8"),
                                      (SKILL / name).read_text(encoding="utf-8"))
                 package.extractall(work / "安装测试")
-            cli = work / "安装测试" / "seedance" / "scripts" / "check_prompt.py"
+            cli = work / "安装测试" / "reai-shot" / "scripts" / "check_prompt.py"
             example = ROOT / "examples" / "bell-kling-45.txt"
             run = subprocess.run([sys.executable, "-I", "-X", "utf8", str(cli),
                                   str(example), "--model", "kling", "--seconds", "36",

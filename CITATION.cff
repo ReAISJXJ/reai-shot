@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Suggested attribution for ReAI Shot by Reai_qj."
+title: "ReAI Shot"
+type: software
+authors:
+  - name: "Reai_qj"
+    alias: "ReAISJXJ"
+    website: "https://github.com/ReAISJXJ"
+repository-code: "https://github.com/ReAISJXJ/reai-shot"
+url: "https://github.com/ReAISJXJ/reai-shot"
+version: "1.0.0"
+date-released: 2026-12-20
+license: MIT
